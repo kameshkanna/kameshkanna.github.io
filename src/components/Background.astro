@@ -1,7 +1,6 @@
 ---
 import { education, experience } from "@/data/experience";
 import { grants, reviewing } from "@/data/service";
-import { skills } from "@/data/skills";
 import { talks } from "@/data/talks";
 ---
 
@@ -42,18 +41,6 @@ import { talks } from "@/data/talks";
       }
     </ol>
 
-    <h3 class="sub">Tools</h3>
-    <dl class="skills">
-      {
-        skills.map((group) => (
-          <div>
-            <dt>{group.area}</dt>
-            <dd>{group.tools}</dd>
-          </div>
-        ))
-      }
-    </dl>
-
     <div class="lists">
       <div>
         <h3>Talks</h3>
@@ -88,17 +75,12 @@ import { talks } from "@/data/talks";
   .did p + p { margin-top: 0.4rem; }
   .sub { margin-top: 2.25rem; font-size: 1.625rem; }
   .sub + .timeline { margin-top: 0.9rem; }
-  .skills { margin: 0.9rem 0 0; border-top: 2px solid var(--page-ink); }
-  .skills div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.2rem clamp(1.25rem, 3vw, 3rem); padding-block: 0.8rem; }
-  .skills div + div { border-top: 1px solid var(--rule); }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; }
   .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 3rem; }
   .lists h3 { font-size: 1.625rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--page-ink); }
   .lists li { margin-top: 0.8rem; line-height: 1.4; }
   .lists span { display: block; color: var(--page-soft); font-size: 0.9375rem; }
   @media (max-width: 900px) {
-    .timeline li, .skills div { grid-template-columns: minmax(0, 1fr); }
+    .timeline li { grid-template-columns: minmax(0, 1fr); }
     .lists { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
