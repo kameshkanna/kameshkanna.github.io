@@ -33,6 +33,6 @@ export const levels: readonly Level[] = [
     decoys: 2,
     prompt: "Last round, with six robots. It's the same signal.",
     found:
-      "You found all three pairs. Real AI agents won't light up when they signal, and nobody tells you what to look for. That's the problem I'm starting on at Witt Lab.",
+      "You found all three pairs. Real AI agents won't light up when they signal, and nobody tells you what to look for. That's what I'm working on.",
   },
 ];
