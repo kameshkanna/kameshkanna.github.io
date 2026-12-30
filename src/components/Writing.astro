@@ -1,0 +1,39 @@
+---
+import { profile } from "@/data/profile";
+import { writing } from "@/data/writing";
+
+/** Format an ISO date as a short month and year, independent of time zone. */
+const formatDate = (iso: string): string =>
+  new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<section class="band" id="writing">
+  <div class="inner">
+    <div>
+      <h2>Writing</h2>
+      <p class="where">On <a href={profile.links.lesswrong}>LessWrong</a></p>
+    </div>
+    <ol>
+      {
+        writing.map((post) => (
+          <li>
+            <h3><a href={post.url}>{post.title}</a></h3>
+            <p>{post.summary}</p>
+            <p class="date"><time datetime={post.date}>{formatDate(post.date)}</time></p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem); }
+  .where { margin-top: 0.6rem; }
+  li + li { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+  li p { margin-top: 0.35rem; max-width: 42rem; }
+  .where, .date { color: var(--page-soft); }
+  @media (max-width: 720px) {
+    .inner { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

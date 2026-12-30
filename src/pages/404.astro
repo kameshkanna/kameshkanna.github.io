@@ -2,7 +2,27 @@
 import Layout from "@/layouts/Layout.astro";
 ---
 
-<Layout title="404 · Kamesh R">
-  <p style="color: var(--faint); margin-bottom: 0.5rem;">404</p>
-  <p>Page not found. <a href="/">Go home.</a></p>
+<Layout title="Page not found">
+  <main class="band">
+    <canvas data-robot aria-hidden="true"></canvas>
+    <h1>This page doesn't exist</h1>
+    <p><a href="/">Go to the home page</a></p>
+  </main>
 </Layout>
+
+<script>
+  import { find } from "@/lib/dom";
+  import { whileVisible } from "@/lib/motion";
+  import { RobotActor } from "@/lib/robot-actor";
+
+  const canvas = find(document, "[data-robot]", HTMLCanvasElement);
+  const robot = new RobotActor(canvas, 1);
+  whileVisible(canvas, (seconds) => robot.step(seconds));
+</script>
+
+<style>
+  main { min-height: 100vh; }
+  canvas { width: 260px; aspect-ratio: 26 / 20; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.03em; }
+  p { margin-top: 1rem; font-size: 1.25rem; }
+</style>

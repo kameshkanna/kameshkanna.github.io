@@ -1,0 +1,104 @@
+---
+import { education, experience } from "@/data/experience";
+import { grants, reviewing } from "@/data/service";
+import { skills } from "@/data/skills";
+import { talks } from "@/data/talks";
+---
+
+<section class="band background" id="background">
+  <div class="inner">
+    <h2>Background</h2>
+
+    <ol class="timeline">
+      {
+        experience.map((entry) => (
+          <li>
+            <p class="period">{entry.period}</p>
+            <div>
+              <h3>{entry.role}</h3>
+              <p class="org">{entry.href ? <a href={entry.href}>{entry.org}</a> : entry.org}</p>
+            </div>
+            <div class="did">
+              {entry.bullets.map((bullet) => <p>{bullet}</p>)}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="sub">Education</h3>
+    <ol class="timeline">
+      {
+        education.map((entry) => (
+          <li>
+            <p class="period">{entry.period}</p>
+            <div>
+              <h3>{entry.degree}</h3>
+              <p class="org">{entry.institution}</p>
+            </div>
+            <div class="did">{entry.note && <p>{entry.note}</p>}</div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="sub">Tools</h3>
+    <dl class="skills">
+      {
+        skills.map((group) => (
+          <div>
+            <dt>{group.area}</dt>
+            <dd>{group.tools}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="lists">
+      <div>
+        <h3>Talks</h3>
+        <ul>
+          {talks.map((talk) => <li>{talk.title}<span>{talk.venue}, {talk.year}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Reviewing</h3>
+        <ul>
+          {reviewing.map((entry) => <li>{entry.detail}<span>{entry.venue}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Grants</h3>
+        <ul>
+          {grants.map((entry) => <li>{entry.venue}<span>{entry.detail}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .background { padding-top: 0; }
+  .timeline { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .timeline li { display: grid; grid-template-columns: 11.5rem minmax(0, 4fr) minmax(0, 7fr); gap: 0.4rem clamp(1.25rem, 3vw, 3rem); padding-block: 1.15rem; border-top: 1px solid var(--rule); }
+  .timeline li:first-child { border-top: 2px solid var(--page-ink); }
+  .period { font-variant-numeric: tabular-nums; color: var(--page-soft); }
+  .timeline h3 { font-size: 1.1875rem; }
+  .org { color: var(--page-soft); }
+  .did p + p { margin-top: 0.4rem; }
+  .sub { margin-top: 2.25rem; font-size: 1.625rem; }
+  .sub + .timeline { margin-top: 0.9rem; }
+  .skills { margin: 0.9rem 0 0; border-top: 2px solid var(--page-ink); }
+  .skills div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.2rem clamp(1.25rem, 3vw, 3rem); padding-block: 0.8rem; }
+  .skills div + div { border-top: 1px solid var(--rule); }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; }
+  .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 3rem; }
+  .lists h3 { font-size: 1.625rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--page-ink); }
+  .lists li { margin-top: 0.8rem; line-height: 1.4; }
+  .lists span { display: block; color: var(--page-soft); font-size: 0.9375rem; }
+  @media (max-width: 900px) {
+    .timeline li, .skills div { grid-template-columns: minmax(0, 1fr); }
+    .lists { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

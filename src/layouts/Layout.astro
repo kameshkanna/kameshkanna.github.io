@@ -1,73 +1,53 @@
 ---
-import NavBar from "@/components/NavBar.astro";
-import "../styles/global.css";
+import "@/styles/global.css";
+import { profile } from "@/data/profile";
 
 interface Props {
   title: string;
   description?: string;
-  showNav?: boolean;
 }
 
-const { title, description = "Kamesh R, ML researcher", showNav = true } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { title, description = profile.description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const previewImage = new URL("/og.png", Astro.site);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: Astro.site?.href,
+  description: profile.description,
+  affiliation: { "@type": "CollegeOrUniversity", name: "University College London" },
+  sameAs: [
+    profile.links.github,
+    profile.links.scholar,
+    profile.links.linkedin,
+    profile.links.lesswrong,
+    profile.links.huggingface,
+  ],
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#f8faf3" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={previewImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@edkamesh" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>{title}</title>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <div id="scroll-progress"></div>
-    {showNav && <NavBar />}
-    <main style="max-width: 680px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;">
-      <slot />
-    </main>
+    <slot />
   </body>
 </html>
-
-<script>
-  // Reveal-on-scroll: observe every .reveal / .reveal-stagger element and
-  // flip .is-visible once it enters the viewport. Runs once per element.
-  const targets = document.querySelectorAll<HTMLElement>(".reveal, .reveal-stagger");
-
-  if (targets.length) {
-    const io = new IntersectionObserver(
-      (entries, observer) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" }
-    );
-    targets.forEach((el) => io.observe(el));
-  }
-
-  // Scroll progress bar
-  const progressBar = document.getElementById("scroll-progress");
-  if (progressBar) {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - doc.clientHeight;
-      const pct = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
-      progressBar.style.width = `${pct}%`;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-  }
-</script>

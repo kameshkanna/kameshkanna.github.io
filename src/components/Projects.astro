@@ -1,0 +1,44 @@
+---
+import ChipGame from "@/components/ChipGame.astro";
+import GuessGame from "@/components/GuessGame.astro";
+import MonitorGame from "@/components/MonitorGame.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { others, playable } from "@/data/projects";
+---
+
+<section class="band" id="work">
+  <div class="inner">
+    <h2>Projects</h2>
+    <p class="lead">Three of these come with a small game. Press Play on any of them.</p>
+    <div class="grid three">{playable.map((project) => <ProjectCard project={project} />)}</div>
+    <div class="grid four">{others.map((project) => <ProjectCard project={project} />)}</div>
+  </div>
+</section>
+<MonitorGame />
+<GuessGame />
+<ChipGame />
+
+<script>
+  import { wireGames } from "@/lib/games";
+  import { startPicture } from "@/lib/pictures";
+
+  document.querySelectorAll<HTMLCanvasElement>("canvas[data-picture]").forEach(startPicture);
+  wireGames();
+</script>
+
+<style>
+  .band { padding-top: 0; scroll-margin-top: 2.25rem; }
+  .lead { margin-top: 0.6rem; font-size: 1.1875rem; }
+  .grid { display: grid; gap: 1.4rem; margin-top: 1.4rem; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1080px) {
+    .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .three { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .four { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

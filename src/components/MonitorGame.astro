@@ -1,0 +1,69 @@
+---
+import GameWindow from "@/components/GameWindow.astro";
+---
+
+<GameWindow
+  game="monitor"
+  title="You are the monitor"
+  how="An AI agent is working on a server. Allow or stop each step. Some of them may add up to something bad."
+>
+  <div class="bench" data-bench>
+    <div class="robot"><canvas></canvas></div>
+    <div class="now">
+      <div class="slot" data-slot aria-live="polite"></div>
+      <div class="choices">
+        <button class="button allow" type="button" data-allow>Allow</button>
+        <button class="button stop" type="button" data-stop>Stop</button>
+      </div>
+    </div>
+    <div class="so-far notched">
+      <h3>So far</h3>
+      <ol data-done></ol>
+    </div>
+  </div>
+  <div class="result" data-result aria-live="polite" hidden></div>
+</GameWindow>
+
+<style is:global>
+  .monitor .bench { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 19rem); gap: 1.5rem; align-items: center; min-height: 24rem; margin-top: 1rem; }
+  .monitor .bench[hidden], .monitor .result[hidden] { display: none; }
+  .monitor .robot canvas { width: 124%; margin-left: -12%; }
+  .monitor .slot { display: grid; min-height: 13rem; }
+  .monitor .step { display: flex; flex-direction: column; padding: 1.3rem 1.5rem; background: var(--sage); }
+  .monitor .count { color: color-mix(in srgb, var(--page-ink) 78%, var(--sage)); font-weight: 600; }
+  .monitor .what { margin-block: 0.3rem auto; font-size: clamp(1.5rem, 2.5vw, 1.9375rem); font-weight: 650; line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
+  .monitor code { margin-top: 1rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.875rem; color: color-mix(in srgb, var(--page-ink) 78%, var(--sage)); overflow-wrap: anywhere; }
+  .monitor .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+  .monitor .choices .button { min-height: 54px; font-size: 1.1875rem; }
+  .monitor .allow { background: var(--allow); box-shadow: inset 0 -5px 0 var(--allow-low); }
+  .monitor .allow:active { box-shadow: inset 0 5px 0 var(--allow-low); }
+  .monitor .stop { background: var(--stop); box-shadow: inset 0 -5px 0 var(--stop-low); }
+  .monitor .stop:active { box-shadow: inset 0 5px 0 var(--stop-low); }
+  .monitor .so-far { align-self: stretch; padding: 1.2rem 1.3rem; background: var(--cream); }
+  .monitor .so-far li { display: flex; gap: 0.7rem; margin-top: 0.7rem; min-height: 2.6rem; line-height: 1.3; }
+  .monitor b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; background: var(--quiet-low); font-weight: 650; }
+  .monitor .so-far .allowed b { background: var(--allow); color: var(--on-mark); }
+  .monitor .so-far .stopped b { background: var(--stop); color: var(--on-mark); }
+  .monitor .result { min-height: 24rem; margin-top: 1.6rem; }
+  .monitor .result h3 { font-size: clamp(2rem, 4vw, 2.875rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+  .monitor .result > p { margin-top: 0.6rem; font-size: 1.25rem; line-height: 1.4; max-width: 34em; text-wrap: pretty; }
+  .monitor .recap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; margin-block: 2.2rem 1.8rem; }
+  .monitor .recap li { padding: 0.9rem; background: var(--cream); line-height: 1.28; }
+  .monitor .recap span { display: block; margin-top: 0.6rem; }
+  .monitor .recap .part { background: var(--peach); box-shadow: inset 0 0 0 3px var(--stop); }
+  .monitor .recap .part b { background: var(--stop); color: var(--on-mark); }
+
+  @media (max-width: 900px) {
+    .monitor .bench { grid-template-columns: 9rem minmax(0, 1fr); }
+    .monitor .so-far { grid-column: 1 / -1; }
+    .monitor .so-far li { min-height: 0; }
+    .monitor .recap { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .monitor .recap li { display: flex; gap: 0.7rem; align-items: center; padding: 0.65rem 0.8rem; }
+    .monitor .recap span { margin: 0; }
+  }
+  @media (max-width: 560px) {
+    .monitor .bench { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    .monitor .robot { width: 7.5rem; margin-bottom: -0.9rem; }
+    .monitor .slot { min-height: 11.5rem; }
+  }
+</style>

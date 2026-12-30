@@ -1,0 +1,39 @@
+---
+import type { GameId } from "@/data/projects";
+
+interface Props {
+  game: GameId;
+  title: string;
+  /** One line that says what to do. */
+  how: string;
+}
+
+const { game, title, how } = Astro.props;
+---
+
+<dialog id={`game-${game}`} class:list={["game", "notched", game]} aria-labelledby={`game-${game}-title`}>
+  <div class="sheet">
+    <header>
+      <div>
+        <h2 id={`game-${game}-title`}>{title}</h2>
+        <p>{how}</p>
+      </div>
+      <button class="button quiet" type="button" data-close>Close</button>
+    </header>
+    <slot />
+  </div>
+</dialog>
+
+<style is:global>
+  .game { width: min(1080px, 94vw); max-width: none; max-height: 94dvh; padding: 0; border: 0; background: var(--page); color: var(--page-ink); overflow: auto; overscroll-behavior: contain; }
+  .game::backdrop { background: color-mix(in srgb, var(--page-ink) 55%, transparent); }
+  .game .sheet { padding: clamp(1.25rem, 2.6vw, 2rem) clamp(1.1rem, 2.8vw, 2.25rem) clamp(1.4rem, 2.8vw, 2.25rem); }
+  .game header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  .game header h2 { font-size: clamp(1.625rem, 2.8vw, 2.125rem); }
+  .game header p { margin-top: 0.35rem; font-size: 1.1875rem; line-height: 1.4; max-width: 36em; text-wrap: pretty; }
+  .game header .button { flex: none; }
+  .game .robot canvas { width: 100%; aspect-ratio: 26 / 20; }
+  @media (max-width: 640px) {
+    dialog.game { width: 100vw; max-width: 100vw; height: 100dvh; max-height: none; margin: 0; clip-path: none; }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import GameWindow from "@/components/GameWindow.astro";
+---
+
+<GameWindow
+  game="guess"
+  title="What was it reading?"
+  how="A language model read one sentence. My describer never saw the sentence, only the numbers inside the model, and wrote a note about them. Use the note to work out the sentence."
+>
+  <ol class="chain">
+    <li>
+      <h3>A model reads a sentence</h3>
+      <p class="sentence" data-sentence>?</p>
+    </li>
+    <li>
+      <h3>It turns into numbers</h3>
+      <canvas data-numbers aria-hidden="true"></canvas>
+    </li>
+    <li class="last">
+      <h3>My describer puts them into words</h3>
+      <div class="told">
+        <div class="robot"><canvas></canvas></div>
+        <p class="note notched" data-note></p>
+      </div>
+    </li>
+  </ol>
+  <div class="question">
+    <h3 data-title>Which sentence was it?</h3>
+    <p data-count></p>
+  </div>
+  <div class="choices" data-choices></div>
+  <div class="after">
+    <p data-after aria-live="polite"></p>
+    <button class="button" type="button" data-next hidden>Next one</button>
+  </div>
+  <p class="small">The notes are real outputs of my model at layer 20, shortened. The squares only stand in for the real 3,584 numbers.</p>
+</GameWindow>
+
+<style is:global>
+  .guess .chain { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 7fr); gap: 1rem 1.5rem; margin-top: 1.4rem; }
+  .guess .chain h3 { margin-bottom: 0.6rem; font-size: 1.0625rem; }
+  .guess .sentence { display: grid; place-items: center; min-height: 8.75rem; padding: 0.8rem; background: var(--paper); box-shadow: inset 0 0 0 3px var(--quiet-low); font-size: 3.5rem; font-weight: 700; line-height: 1; text-align: center; }
+  .guess .sentence.known { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+  .guess [data-numbers] { width: 100%; height: 8.75rem; }
+  .guess .told { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; }
+  .guess .note { min-height: 8.75rem; padding: 0.95rem 1.2rem; background: var(--peach); font-size: 1.0938rem; line-height: 1.42; }
+  .guess .question { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; }
+  .guess .question h3 { font-size: clamp(1.5rem, 2.6vw, 1.9375rem); font-weight: 680; letter-spacing: -0.015em; }
+  .guess .question p { color: var(--page-soft); font-weight: 600; white-space: nowrap; }
+  .guess .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 0.9rem; }
+  .guess .choices[hidden] { display: none; }
+  .guess .choice { min-height: 6.25rem; padding: 0.9rem 1.2rem; border: 0; background: var(--quiet); font-size: 1.125rem; font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; }
+  .guess .choice:hover:enabled { background: var(--quiet-low); }
+  .guess .choice:focus-visible { outline-offset: -7px; }
+  .guess .choice:disabled { color: var(--page-soft); cursor: default; }
+  .guess .choice:disabled:not(.right) { background: color-mix(in srgb, var(--quiet) 50%, var(--page)); }
+  .guess .choice.wrong { text-decoration: line-through; }
+  .guess .choice.right { background: var(--mark); color: var(--on-mark); }
+  .guess .after { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; min-height: 3.6rem; margin-top: 0.9rem; }
+  .guess .after p { font-size: 1.1875rem; line-height: 1.4; max-width: 38em; text-wrap: pretty; }
+  .guess .after .button { flex: none; min-width: 9rem; }
+  .guess .small { margin-top: 0.6rem; color: var(--page-soft); font-size: 0.9375rem; line-height: 1.45; }
+  @media (max-width: 900px) {
+    .guess .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guess .last { grid-column: 1 / -1; }
+    .guess .sentence, .guess [data-numbers] { height: 6.5rem; min-height: 0; }
+  }
+  @media (max-width: 640px) {
+    .guess .told { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .guess .robot canvas { width: 128%; margin-left: -20%; }
+    .guess .note { min-height: 9.5rem; font-size: 1rem; }
+    .guess .choices { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .guess .choice { min-height: 3.75rem; font-size: 1.0625rem; }
+    .guess .sentence.known { font-size: 0.9375rem; }
+    .guess .after { flex-direction: column; align-items: stretch; }
+  }
+</style>

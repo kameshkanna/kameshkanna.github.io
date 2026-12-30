@@ -1,0 +1,43 @@
+---
+import type { Project } from "@/data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class:list={["notched", project.tint]}>
+  <canvas data-picture={project.picture} role="img" aria-label={project.alt}></canvas>
+  <h3>{project.title}</h3>
+  <p class="short">{project.short}</p>
+  <p class="actions">
+    {
+      project.game && (
+        <button class="button" type="button" data-play={project.game} aria-label={`Play: ${project.title}`}>
+          Play
+        </button>
+      )
+    }
+    {project.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    {project.note && <span>{project.note}</span>}
+  </p>
+  <details>
+    <summary>More about this</summary>
+    <p>{project.body}</p>
+  </details>
+</article>
+
+<style>
+  article { display: flex; flex-direction: column; padding: 1.35rem 1.5rem 1.4rem; }
+  canvas { width: 100%; aspect-ratio: 16 / 10; }
+  h3 { margin-top: 1.1rem; font-size: 1.375rem; letter-spacing: -0.01em; line-height: 1.18; }
+  .short { margin-top: 0.5rem; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; min-height: 46px; margin-top: auto; padding-top: 0.9rem; font-weight: 600; }
+  .actions span { font-weight: 400; color: var(--page-soft); }
+  .button { padding-inline: 1.5rem; }
+  details { margin-top: 0.6rem; }
+  summary { padding-block: 0.35rem; font-size: 0.9375rem; color: color-mix(in srgb, var(--page-ink) 82%, transparent); cursor: pointer; }
+  details p { margin-top: 0.3rem; font-size: 0.9688rem; line-height: 1.5; text-wrap: pretty; }
+</style>

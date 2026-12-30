@@ -1,0 +1,66 @@
+---
+import { INVITATION, levels } from "@/data/colluders";
+
+const robots = levels[0]?.robots ?? 5;
+---
+
+<div class="play">
+  <div class="inner">
+    <section class="stage notched" id="colluders" aria-label="A game: find the two robots that are signalling">
+      <div class="bar">
+        <div>
+          <p class="progress" data-progress></p>
+          <p class="message" data-message aria-live="polite">{INVITATION}</p>
+        </div>
+        <div class="controls" data-controls>
+          <button class="button" type="button">Play</button>
+        </div>
+      </div>
+      <div class="floor" data-floor style={`--robots: ${robots}`}>
+        {Array.from({ length: robots }, () => <div class="robot"><canvas></canvas></div>)}
+      </div>
+      <div class="trail" data-trail aria-hidden="true"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { ColludersGame } from "@/lib/colluders";
+
+  const stage = document.getElementById("colluders");
+  if (stage) {
+    new ColludersGame(stage);
+  }
+</script>
+
+<style is:global>
+  .play { padding: clamp(2.25rem, 4.5vw, 3.75rem) var(--gutter) clamp(2.75rem, 5.5vw, 5rem); }
+  .stage { position: relative; scroll-margin-top: 1.5rem; background: linear-gradient(var(--cream) calc(100% - 64px), var(--cream-low) 0); }
+  .stage .bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem 2rem; min-height: 7.4rem; padding: clamp(1.25rem, 2.4vw, 1.9rem) clamp(1.25rem, 2.6vw, 2.1rem) 0; }
+  .stage .bar > :first-child { flex: 1 1 22rem; }
+  .stage .message { font-size: clamp(1.25rem, 1.9vw, 1.5625rem); font-weight: 620; line-height: 1.3; max-width: 32em; text-wrap: pretty; }
+  .stage .progress { color: var(--page-soft); font-weight: 600; }
+  .stage .progress:empty { display: none; }
+  .stage .controls { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .stage .button { font-size: 1.125rem; min-height: 50px; padding-inline: 1.5rem; }
+  .stage .floor { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; padding: 0 1.5% 26px; }
+  .stage .robot { position: relative; flex: 0 1 calc(100% / var(--robots)); display: grid; justify-items: center; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; transition: opacity 0.3s; }
+  .stage .robot canvas { width: min(130%, 300px); aspect-ratio: 26 / 20; margin-inline: -15%; pointer-events: none; }
+  .stage .robot.faded { opacity: 0.28; }
+  .stage .robot::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -8px; height: 8px; background: var(--mark); opacity: 0; }
+  .stage .robot[aria-pressed="true"]::after { opacity: 1; }
+  .stage .robot:hover::after { opacity: 0.35; }
+  .stage .robot[aria-pressed="true"]:hover::after { opacity: 1; }
+  .stage .robot:focus-visible { outline-offset: -4px; }
+  .stage .trail { position: absolute; inset: 0; pointer-events: none; }
+  .stage .trail i { position: absolute; width: 12px; height: 12px; margin: -6px; background: var(--mark); opacity: 0; }
+
+  @media (min-width: 641px) {
+    .stage .floor { min-height: calc(min(17.7vw, 231px) + 26px); }
+  }
+  @media (max-width: 640px) {
+    .stage .robot { flex-basis: 33.3%; }
+    .stage .floor { padding-bottom: 20px; row-gap: 6px; }
+    .stage .bar { min-height: 11.5rem; }
+  }
+</style>

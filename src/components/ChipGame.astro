@@ -1,0 +1,78 @@
+---
+import GameWindow from "@/components/GameWindow.astro";
+import { STORY, USABLE_MIB, perplexity, speeds, squeezes } from "@/data/squeeze";
+import { ARMFUL, CRATE_MIB, SHELF } from "@/lib/crates";
+
+const format = (value: number): string => value.toLocaleString("en-GB");
+const bars = [
+  { label: "All of it on the chip", speed: speeds.chip },
+  { label: "Fetched from main memory every time", speed: speeds.memory },
+];
+---
+
+<GameWindow
+  game="chip"
+  title="Fit the model on the chip"
+  how="To write one word, a language model reads all of its weights. The ones on the chip are close. The rest are a long run away. Squeeze the model until all of it fits."
+>
+  <div class="top">
+    <div>
+      <p class="size"><b data-size>{squeezes[0]?.mib.toFixed(0)}</b> MiB of weights. {USABLE_MIB} fits on the chip.</p>
+      <p class="how" data-how aria-live="polite">{squeezes[0]?.how}</p>
+      <button class="button" type="button" data-squeeze>Squeeze the model</button>
+    </div>
+    <div aria-hidden="true">
+      <h3>What it has written so far</h3>
+      <div class="page notched"><p class="ghost">{STORY}</p><p data-page></p></div>
+    </div>
+  </div>
+  <canvas data-scene role="img" aria-label="A robot on a chip runs to main memory and back for crates of weights. Once the model is small enough, every crate sits beside it."></canvas>
+  <p class="trips" data-trips aria-live="polite"></p>
+  <div class="proof" data-proof hidden>
+    <dl>
+      {
+        bars.map(({ label, speed }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd class="bar"><span style={`width: ${(100 * speed) / speeds.chip}%`} /></dd>
+            <dd><b>{format(speed)}</b> tokens a second</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <p class="small">
+    Real sizes and speeds for a 42M-weight story model, measured on my laptop (Ryzen 7 8845HS). Perplexity goes from
+    {perplexity.before} to {perplexity.after}, where lower is better. The robot is a cartoon: each crate is {CRATE_MIB} MiB,
+    the chip holds {SHELF}, and it carries {ARMFUL} at a time.
+  </p>
+</GameWindow>
+
+<style is:global>
+  .chip .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 1.25rem 2rem; align-items: center; margin-top: 1.2rem; }
+  .chip .size { font-size: 1.1875rem; font-weight: 600; }
+  .chip .size b { margin-right: 0.08em; font-size: clamp(2.75rem, 5.5vw, 4rem); font-weight: 720; font-stretch: 108%; letter-spacing: -0.035em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .chip .how { margin: 0.3rem 0 0.9rem; font-size: 1.125rem; }
+  .chip .top .button { min-height: 52px; min-width: 12.5rem; font-size: 1.125rem; }
+  .chip .top h3 { margin-bottom: 0.45rem; font-size: 1.0625rem; }
+  .chip .page { display: grid; align-content: start; padding: 0.95rem 1.2rem; background: var(--cream); font-size: 1rem; line-height: 1.42; }
+  .chip .page p { grid-area: 1 / 1; }
+  .chip .ghost { visibility: hidden; }
+  .chip [data-scene] { width: 100%; height: 280px; margin-top: 1rem; }
+  .chip .trips { margin-top: 0.9rem; font-size: clamp(1.25rem, 2.2vw, 1.5625rem); font-weight: 650; line-height: 1.25; }
+  .chip .proof[hidden] { display: none; }
+  .chip .proof dl { display: grid; gap: 0.7rem; margin: 0.9rem 0 0; }
+  .chip .proof div { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr) 11.5rem; gap: 0.2rem 1rem; align-items: center; }
+  .chip .proof dd { margin: 0; white-space: nowrap; }
+  .chip .proof span { display: block; height: 26px; background: var(--near); }
+  .chip .proof div + div span { background: var(--far); }
+  .chip .proof dd b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .chip .small { margin-top: 1rem; color: var(--page-soft); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+  @media (max-width: 760px) {
+    .chip .top { grid-template-columns: minmax(0, 1fr); }
+    .chip .ghost { display: none; }
+    .chip .page { height: calc(1.8rem + 3 * 1.42em); padding-block: 0; border-block: 0.9rem solid var(--cream); overflow: hidden; align-content: end; }
+    .chip [data-scene] { height: 190px; }
+    .chip .proof div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
