@@ -9,10 +9,10 @@ export const profile = {
   email: "kamesh.kanna.26@ucl.ac.uk",
   location: "London, UK",
   description:
-    "Kamesh R works on AI safety and mechanistic interpretability, and is doing an MSc in Machine Learning at UCL in London.",
-  statement: "I work on AI safety and mechanistic interpretability.",
+    "Kamesh R is an AI safety and mechanistic interpretability researcher, doing an MSc in Machine Learning at UCL in London.",
+  statement: "AI safety and mechanistic interpretability researcher",
   bio: [
-    "I'm doing an MSc in Machine Learning at UCL in London. I want to understand what's actually happening inside language models, and use that to build systems that stay safe by default.",
+    "I research multi-agent collusion, monitors that defend against decomposition attacks, and activation steering in language models. I'm doing an MSc in Machine Learning at UCL in London.",
     "Lately I've also been working on low-bit inference, fitting quantized models into the cache of an ordinary laptop CPU.",
     "I'm Tamil, from Chennai, and I follow Liverpool FC obsessively.",
   ],

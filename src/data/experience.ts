@@ -41,7 +41,7 @@ export const experience: ExperienceEntry[] = [
     period: "Nov 2026 – Present",
     bullets: [
       "Building a benchmark for multi-agent security, and working on multi-agent collusion with Carissa Cullen (University of Oxford), who mentors me.",
-      "Developing deterministic, memory-supported monitors that defend against decomposition attacks, where a harmful goal is split into harmless-looking steps.",
+      "Developing deterministic, memory-supported monitors that defend against decomposition attacks.",
     ],
   },
   {
