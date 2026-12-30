@@ -27,7 +27,7 @@ const sections = [
           <a href={profile.links.linkedin}>LinkedIn</a>
         </p>
       </div>
-      <Image src={portrait} alt={`Portrait of ${profile.name}`} width={242} quality={92} loading="eager" class="notched" />
+      <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} quality={85} loading="eager" class="notched" />
       <div class="bio">
         {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
       </div>
@@ -55,7 +55,7 @@ const sections = [
   h1 { font-size: clamp(3.4rem, 8vw, 6.75rem); font-weight: 720; font-stretch: 112%; letter-spacing: -0.04em; line-height: 0.92; }
   .statement { margin-top: 1.3rem; font-size: clamp(1.5rem, 2.5vw, 2.125rem); font-weight: 560; line-height: 1.25; max-width: 22em; text-wrap: balance; }
   .links { margin-top: 1rem; font-size: 1.125rem; font-weight: 600; }
-  img { width: min(100%, 242px); aspect-ratio: 1; object-fit: cover; }
+  img { width: min(100%, 18rem); aspect-ratio: 1; object-fit: cover; }
   .bio { font-size: 1.125rem; max-width: 40em; }
   .bio p + p { margin-top: 0.8rem; }
   dl { margin: 0; }
@@ -64,7 +64,7 @@ const sections = [
   dd { margin: 0.1rem 0 0; }
   @media (max-width: 760px) {
     .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-    img { width: 11rem; }
+    img { width: 12rem; }
   }
   @media (max-width: 480px) {
     nav { justify-content: space-between; gap: 0; margin-inline: 0; font-size: 0.9375rem; }
