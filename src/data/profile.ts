@@ -38,8 +38,4 @@ export const now: NowEntry[] = [
     detail:
       "Postgraduate teaching assistant for COMP0188, Deep Representations and Learning. I assist with lectures, teach the labs and grade coursework.",
   },
-  {
-    title: "Looking for",
-    detail: "Part-time research now, and a full-time role from June 2027.",
-  },
 ];
